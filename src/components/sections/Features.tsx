@@ -1,6 +1,9 @@
+'use client';
+
 import React from 'react';
 import Card from '@/components/ui/Card';
 import SectionWrapper from '@/components/ui/SectionWrapper';
+import AnimatedSection from '@/components/ui/AnimatedSection';
 
 interface Feature {
     icon: React.ReactNode;
@@ -31,7 +34,7 @@ export default function Features({
 
     return (
         <SectionWrapper background="light" id="features">
-            <div className="text-center mb-16">
+            <AnimatedSection animation="fade-up" className="text-center mb-16">
                 {badge && (
                     <span className="inline-block text-primary-600 font-semibold text-sm uppercase tracking-wider mb-4">
                         {badge}
@@ -45,29 +48,35 @@ export default function Features({
                         {subtitle}
                     </p>
                 )}
-            </div>
+            </AnimatedSection>
 
             <div className={`grid ${gridCols[columns]} gap-8`}>
                 {features.map((feature, index) => (
-                    <Card
+                    <AnimatedSection
                         key={index}
-                        variant="elevated"
-                        padding="lg"
-                        hover
-                        className="text-center"
+                        animation="fade-up"
+                        delay={index * 100}
                     >
-                        <div className="w-14 h-14 bg-primary-100 rounded-xl flex items-center justify-center mx-auto mb-6 text-primary-600">
-                            {feature.icon}
-                        </div>
-                        <h3 className="text-xl font-semibold text-neutral-900 mb-3">
-                            {feature.title}
-                        </h3>
-                        <p className="text-neutral-600 leading-relaxed">
-                            {feature.description}
-                        </p>
-                    </Card>
+                        <Card
+                            variant="elevated"
+                            padding="lg"
+                            hover
+                            className="text-center h-full"
+                        >
+                            <div className="w-14 h-14 bg-primary-100 rounded-xl flex items-center justify-center mx-auto mb-6 text-primary-600">
+                                {feature.icon}
+                            </div>
+                            <h3 className="text-xl font-semibold text-neutral-900 mb-3">
+                                {feature.title}
+                            </h3>
+                            <p className="text-neutral-600 leading-relaxed">
+                                {feature.description}
+                            </p>
+                        </Card>
+                    </AnimatedSection>
                 ))}
             </div>
         </SectionWrapper>
     );
 }
+

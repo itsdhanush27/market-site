@@ -1,6 +1,9 @@
+'use client';
+
 import React from 'react';
 import SectionWrapper from '@/components/ui/SectionWrapper';
 import Card from '@/components/ui/Card';
+import AnimatedSection from '@/components/ui/AnimatedSection';
 
 interface Principle {
     icon: React.ReactNode;
@@ -55,7 +58,7 @@ const principles: Principle[] = [
 export default function AIPhilosophy() {
     return (
         <SectionWrapper background="gradient" id="philosophy">
-            <div className="text-center mb-16">
+            <AnimatedSection animation="fade-up" className="text-center mb-16">
                 <span className="inline-block text-primary-600 font-semibold text-sm uppercase tracking-wider mb-4">
                     Our AI Philosophy
                 </span>
@@ -67,51 +70,59 @@ export default function AIPhilosophy() {
                     to assist professionals while ensuring complete transparency and human
                     oversight.
                 </p>
-            </div>
+            </AnimatedSection>
 
             <div className="grid md:grid-cols-2 gap-8">
                 {principles.map((principle, index) => (
-                    <Card
+                    <AnimatedSection
                         key={index}
-                        variant="bordered"
-                        padding="lg"
-                        className="flex gap-6"
+                        animation="fade-up"
+                        delay={index * 100}
                     >
-                        <div className="flex-shrink-0 w-14 h-14 bg-primary-100 rounded-xl flex items-center justify-center text-primary-600">
-                            {principle.icon}
-                        </div>
-                        <div>
-                            <h3 className="text-xl font-semibold text-neutral-900 mb-2">
-                                {principle.title}
-                            </h3>
-                            <p className="text-neutral-600 leading-relaxed">
-                                {principle.description}
-                            </p>
-                        </div>
-                    </Card>
+                        <Card
+                            variant="bordered"
+                            padding="lg"
+                            className="flex gap-6 h-full"
+                        >
+                            <div className="flex-shrink-0 w-14 h-14 bg-primary-100 rounded-xl flex items-center justify-center text-primary-600">
+                                {principle.icon}
+                            </div>
+                            <div>
+                                <h3 className="text-xl font-semibold text-neutral-900 mb-2">
+                                    {principle.title}
+                                </h3>
+                                <p className="text-neutral-600 leading-relaxed">
+                                    {principle.description}
+                                </p>
+                            </div>
+                        </Card>
+                    </AnimatedSection>
                 ))}
             </div>
 
-            <div className="mt-12 p-6 bg-primary-50 rounded-2xl border border-primary-100">
-                <div className="flex items-start gap-4">
-                    <div className="flex-shrink-0 w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center">
-                        <svg className="w-5 h-5 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                    </div>
-                    <div>
-                        <h4 className="font-semibold text-primary-900 mb-1">
-                            Important: AI is Never a Decision-Maker
-                        </h4>
-                        <p className="text-primary-700 text-sm leading-relaxed">
-                            All AI features in Inkluvo are explicitly designed as assistive tools.
-                            Final decisions regarding child and youth welfare always rest with
-                            qualified human professionals. AI suggestions require explicit human
-                            approval before any action is taken.
-                        </p>
+            <AnimatedSection animation="fade-up" delay={400}>
+                <div className="mt-12 p-6 bg-primary-50 rounded-2xl border border-primary-100">
+                    <div className="flex items-start gap-4">
+                        <div className="flex-shrink-0 w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center">
+                            <svg className="w-5 h-5 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 className="font-semibold text-primary-900 mb-1">
+                                Important: AI is Never a Decision-Maker
+                            </h4>
+                            <p className="text-primary-700 text-sm leading-relaxed">
+                                All AI features in Inkluvo are explicitly designed as assistive tools.
+                                Final decisions regarding child and youth welfare always rest with
+                                qualified human professionals. AI suggestions require explicit human
+                                approval before any action is taken.
+                            </p>
+                        </div>
                     </div>
                 </div>
-            </div>
+            </AnimatedSection>
         </SectionWrapper>
     );
 }
+
