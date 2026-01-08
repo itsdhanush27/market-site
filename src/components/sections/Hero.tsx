@@ -3,7 +3,6 @@
 import React from 'react';
 import Link from 'next/link';
 import Button from '@/components/ui/Button';
-import Badge from '@/components/ui/Badge';
 import AnimatedSection from '@/components/ui/AnimatedSection';
 
 interface HeroProps {
@@ -19,133 +18,126 @@ interface HeroProps {
         label: string;
         href: string;
     };
-    image?: React.ReactNode;
 }
 
 export default function Hero({
-    badge,
     title,
     titleHighlight,
     subtitle,
     primaryCTA,
-    secondaryCTA,
-    image,
 }: HeroProps) {
     return (
-        <section className="relative min-h-[90vh] flex items-center bg-gradient-to-b from-white via-primary-50/30 to-white overflow-hidden">
-            {/* Background Pattern */}
-            <div className="absolute inset-0 overflow-hidden">
-                <div className="absolute -top-40 -right-40 w-80 h-80 bg-primary-100 rounded-full blur-3xl opacity-50 animate-pulse" />
-                <div className="absolute top-1/2 -left-40 w-96 h-96 bg-secondary-100 rounded-full blur-3xl opacity-40 animate-pulse" style={{ animationDelay: '1s' }} />
-                <div className="absolute bottom-0 right-1/4 w-64 h-64 bg-accent-100 rounded-full blur-3xl opacity-30 animate-pulse" style={{ animationDelay: '2s' }} />
+        <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-24 pb-16">
+            {/* Content */}
+            <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <AnimatedSection animation="fade-up" delay={0}>
+                    <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-neutral-900 mb-8 leading-[1.1]">
+                        {title}
+                        {titleHighlight && (
+                            <>
+                                {' '}
+                                <span className="text-highlight">{titleHighlight}</span>
+                            </>
+                        )}
+                    </h1>
+                </AnimatedSection>
+
+                <AnimatedSection animation="fade-up" delay={100}>
+                    <p className="text-lg md:text-xl text-neutral-500 mb-10 max-w-2xl mx-auto leading-relaxed">
+                        {subtitle}
+                    </p>
+                </AnimatedSection>
+
+                <AnimatedSection animation="fade-up" delay={200}>
+                    {primaryCTA && (
+                        <Link href={primaryCTA.href}>
+                            <Button variant="dark" size="lg">
+                                {primaryCTA.label}
+                            </Button>
+                        </Link>
+                    )}
+                </AnimatedSection>
             </div>
 
-            <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
-                <div className="grid lg:grid-cols-2 gap-12 items-center">
-                    <div className="text-center lg:text-left">
-                        {badge && (
-                            <AnimatedSection animation="fade-down" delay={0}>
-                                <Badge variant="primary" size="md" className="mb-6">
-                                    {badge}
-                                </Badge>
-                            </AnimatedSection>
-                        )}
-                        <AnimatedSection animation="fade-up" delay={100}>
-                            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-neutral-900 mb-6 leading-tight">
-                                {title}
-                                {titleHighlight && (
-                                    <>
-                                        <br />
-                                        <span className="text-gradient">{titleHighlight}</span>
-                                    </>
-                                )}
-                            </h1>
-                        </AnimatedSection>
-                        <AnimatedSection animation="fade-up" delay={200}>
-                            <p className="text-xl text-neutral-600 mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                                {subtitle}
-                            </p>
-                        </AnimatedSection>
-                        <AnimatedSection animation="fade-up" delay={300}>
-                            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                                {primaryCTA && (
-                                    <Link href={primaryCTA.href}>
-                                        <Button variant="primary" size="lg">
-                                            {primaryCTA.label}
-                                            <svg
-                                                className="w-5 h-5"
-                                                fill="none"
-                                                viewBox="0 0 24 24"
-                                                stroke="currentColor"
-                                            >
-                                                <path
-                                                    strokeLinecap="round"
-                                                    strokeLinejoin="round"
-                                                    strokeWidth={2}
-                                                    d="M17 8l4 4m0 0l-4 4m4-4H3"
-                                                />
-                                            </svg>
-                                        </Button>
-                                    </Link>
-                                )}
-                                {secondaryCTA && (
-                                    <Link href={secondaryCTA.href}>
-                                        <Button variant="outline" size="lg">
-                                            {secondaryCTA.label}
-                                        </Button>
-                                    </Link>
-                                )}
+            {/* Floating Bento Cards - Inkluvo Features */}
+            <AnimatedSection animation="fade-up" delay={300} className="w-full max-w-6xl mx-auto px-4 mt-16">
+                <div className="relative">
+                    {/* Main Card Container */}
+                    <div className="grid grid-cols-12 gap-4 md:gap-6">
+                        {/* AI Documentation Card */}
+                        <div className="col-span-12 md:col-span-4 card-mota p-6 transform transition-all duration-500 hover:scale-[1.02] hover:shadow-xl animate-float" style={{ animationDelay: '0s' }}>
+                            <div className="flex items-center gap-2 mb-3">
+                                <div className="w-8 h-8 rounded-lg bg-primary-500 flex items-center justify-center">
+                                    <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                    </svg>
+                                </div>
+                                <span className="text-sm font-semibold text-neutral-900">Smart Reports</span>
                             </div>
-                        </AnimatedSection>
+                            <p className="text-xs text-neutral-500 mb-4">AI-assisted documentation</p>
+                            <div className="space-y-2">
+                                <div className="h-2 bg-neutral-100 rounded-full overflow-hidden">
+                                    <div className="h-full bg-primary-500 rounded-full w-4/5 animate-pulse"></div>
+                                </div>
+                                <div className="flex justify-between text-xs text-neutral-500">
+                                    <span>Processing</span>
+                                    <span className="text-primary-600 font-medium">80%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Shift Planning Card */}
+                        <div className="col-span-12 md:col-span-4 card-mota p-6 transform transition-all duration-500 hover:scale-[1.02] hover:shadow-xl animate-float" style={{ animationDelay: '0.3s' }}>
+                            <div className="flex items-center gap-2 mb-3">
+                                <div className="w-8 h-8 rounded-lg bg-highlight flex items-center justify-center">
+                                    <svg className="w-4 h-4 text-neutral-900" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                    </svg>
+                                </div>
+                                <span className="text-sm font-semibold text-neutral-900">Shift Optimizer</span>
+                            </div>
+                            <p className="text-xs text-neutral-500 mb-4">AI-powered scheduling</p>
+                            <div className="flex gap-1">
+                                {['M', 'Tu', 'W', 'Th', 'F'].map((day, i) => (
+                                    <div key={i} className={`flex-1 h-8 rounded ${i === 0 || i === 3 ? 'bg-primary-500' : i === 2 ? 'bg-highlight' : 'bg-neutral-100'}`}></div>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Security Card */}
+                        <div className="col-span-12 md:col-span-4 card-mota p-6 transform transition-all duration-500 hover:scale-[1.02] hover:shadow-xl animate-float" style={{ animationDelay: '0.6s' }}>
+                            <div className="flex items-center gap-2 mb-3">
+                                <div className="w-8 h-8 rounded-lg bg-green-500 flex items-center justify-center">
+                                    <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                    </svg>
+                                </div>
+                                <span className="text-sm font-semibold text-neutral-900">GDPR Secure</span>
+                            </div>
+                            <p className="text-xs text-neutral-500 mb-4">Data hosted in Germany</p>
+                            <div className="flex items-center gap-2 text-xs">
+                                <div className="w-2 h-2 rounded-full bg-green-500"></div>
+                                <span className="text-green-600 font-medium">All systems secure</span>
+                            </div>
+                        </div>
                     </div>
 
-                    {/* Hero Image/Illustration */}
-                    <AnimatedSection animation="fade-left" delay={200} className="hidden lg:block relative">
-                        {image || (
-                            <div className="relative">
-                                <div className="aspect-square bg-gradient-to-br from-primary-100 to-secondary-100 rounded-3xl p-8 shadow-2xl">
-                                    <div className="w-full h-full bg-white rounded-2xl shadow-lg flex items-center justify-center">
-                                        <div className="text-center p-8">
-                                            <div className="w-20 h-20 bg-primary-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                                                <svg className="w-10 h-10 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                                                </svg>
-                                            </div>
-                                            <div className="space-y-3">
-                                                <div className="h-3 bg-neutral-100 rounded-full w-3/4 mx-auto" />
-                                                <div className="h-3 bg-neutral-100 rounded-full w-1/2 mx-auto" />
-                                                <div className="h-3 bg-primary-100 rounded-full w-2/3 mx-auto" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                {/* Floating Elements */}
-                                <AnimatedSection animation="zoom-in" delay={400} className="absolute -top-4 -right-4 bg-white rounded-xl shadow-lg p-4">
-                                    <div className="flex items-center gap-2">
-                                        <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
-                                            <svg className="w-4 h-4 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                                            </svg>
-                                        </div>
-                                        <span className="text-sm font-medium text-neutral-700">Secure</span>
-                                    </div>
-                                </AnimatedSection>
-                                <AnimatedSection animation="zoom-in" delay={500} className="absolute -bottom-4 -left-4 bg-white rounded-xl shadow-lg p-4">
-                                    <div className="flex items-center gap-2">
-                                        <div className="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center">
-                                            <svg className="w-4 h-4 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m11.5-6.303a3.5 3.5 0 11-7 0 3.5 3.5 0 017 0z" />
-                                            </svg>
-                                        </div>
-                                        <span className="text-sm font-medium text-neutral-700">Human-Centered</span>
-                                    </div>
-                                </AnimatedSection>
+                    {/* Floating AI Badge */}
+                    <div className="hidden lg:block absolute -right-4 top-1/2 -translate-y-1/2">
+                        <div className="card-mota p-4 flex items-center gap-3 shadow-xl animate-float" style={{ animationDelay: '0.9s' }}>
+                            <div className="w-10 h-10 bg-gradient-to-br from-primary-400 to-primary-600 rounded-xl flex items-center justify-center">
+                                <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
                             </div>
-                        )}
-                    </AnimatedSection>
+                            <div>
+                                <p className="text-sm font-medium text-neutral-900">AI Ready</p>
+                                <p className="text-xs text-neutral-500">Human in control</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            </div>
+            </AnimatedSection>
         </section>
     );
 }
-

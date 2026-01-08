@@ -24,6 +24,7 @@ interface AnimatedSectionProps {
     duration?: number;
     triggerOnce?: boolean;
     threshold?: number;
+    style?: React.CSSProperties;
 }
 
 export default function AnimatedSection({
@@ -34,6 +35,7 @@ export default function AnimatedSection({
     duration = 600,
     triggerOnce = false,
     threshold = 0.1,
+    style,
 }: AnimatedSectionProps) {
     const { ref, isVisible } = useScrollAnimation({ threshold, triggerOnce });
 
@@ -93,6 +95,7 @@ export default function AnimatedSection({
             style={{
                 transitionDuration: `${duration}ms`,
                 transitionDelay: `${delay}ms`,
+                ...style,
             }}
         >
             {children}

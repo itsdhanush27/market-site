@@ -22,28 +22,28 @@ const footerLinks = {
 export default function Footer() {
     return (
         <footer className="bg-neutral-900 text-white">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
                     {/* Brand Column */}
                     <div className="lg:col-span-1">
-                        <Link href="/" className="flex items-center gap-2 mb-6">
-                            <div className="w-10 h-10 bg-primary-500 rounded-lg flex items-center justify-center">
-                                <span className="text-white font-bold text-xl">I</span>
+                        <Link href="/" className="flex items-center gap-3 mb-8">
+                            <div className="w-11 h-11 bg-white rounded-xl flex items-center justify-center">
+                                <svg className="w-6 h-6 text-neutral-900" viewBox="0 0 24 24" fill="none">
+                                    <rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" transform="rotate(45 12 12)" />
+                                </svg>
                             </div>
                             <span className="text-2xl font-bold text-white font-heading">
                                 Inkluvo
                             </span>
                         </Link>
-                        <p className="text-neutral-400 mb-6 leading-relaxed">
+                        <p className="text-neutral-400 mb-8 leading-relaxed text-sm">
                             Empowering child and youth welfare organizations with AI-assisted
-                            solutions that prioritize human responsibility, transparency, and
-                            traceability.
+                            solutions that prioritize human responsibility.
                         </p>
-                        <div className="flex gap-4">
-                            {/* Social Links Placeholder */}
+                        <div className="flex gap-3">
                             <a
                                 href="#"
-                                className="w-10 h-10 bg-neutral-800 rounded-lg flex items-center justify-center hover:bg-primary-600 transition-colors"
+                                className="w-10 h-10 bg-neutral-800 rounded-xl flex items-center justify-center hover:bg-neutral-700 transition-colors"
                                 aria-label="LinkedIn"
                             >
                                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -52,7 +52,7 @@ export default function Footer() {
                             </a>
                             <a
                                 href="#"
-                                className="w-10 h-10 bg-neutral-800 rounded-lg flex items-center justify-center hover:bg-primary-600 transition-colors"
+                                className="w-10 h-10 bg-neutral-800 rounded-xl flex items-center justify-center hover:bg-neutral-700 transition-colors"
                                 aria-label="Twitter"
                             >
                                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -64,13 +64,13 @@ export default function Footer() {
 
                     {/* Solutions Column */}
                     <div>
-                        <h4 className="text-lg font-semibold mb-6 text-white">Solutions</h4>
-                        <ul className="space-y-3">
+                        <h4 className="text-sm font-semibold mb-6 text-white uppercase tracking-wider">Solutions</h4>
+                        <ul className="space-y-4">
                             {footerLinks.solutions.map((link) => (
                                 <li key={link.label}>
                                     <Link
                                         href={link.href}
-                                        className="text-neutral-400 hover:text-white transition-colors"
+                                        className="text-neutral-400 hover:text-white transition-colors text-sm"
                                     >
                                         {link.label}
                                     </Link>
@@ -81,13 +81,13 @@ export default function Footer() {
 
                     {/* Company Column */}
                     <div>
-                        <h4 className="text-lg font-semibold mb-6 text-white">Company</h4>
-                        <ul className="space-y-3">
+                        <h4 className="text-sm font-semibold mb-6 text-white uppercase tracking-wider">Company</h4>
+                        <ul className="space-y-4">
                             {footerLinks.company.map((link) => (
                                 <li key={link.label}>
                                     <Link
                                         href={link.href}
-                                        className="text-neutral-400 hover:text-white transition-colors"
+                                        className="text-neutral-400 hover:text-white transition-colors text-sm"
                                     >
                                         {link.label}
                                     </Link>
@@ -96,15 +96,15 @@ export default function Footer() {
                         </ul>
                     </div>
 
-                    {/* Legal Column */}
+                    {/* Legal & Contact Column */}
                     <div>
-                        <h4 className="text-lg font-semibold mb-6 text-white">Legal</h4>
-                        <ul className="space-y-3">
+                        <h4 className="text-sm font-semibold mb-6 text-white uppercase tracking-wider">Legal</h4>
+                        <ul className="space-y-4">
                             {footerLinks.legal.map((link) => (
                                 <li key={link.label}>
                                     <Link
                                         href={link.href}
-                                        className="text-neutral-400 hover:text-white transition-colors"
+                                        className="text-neutral-400 hover:text-white transition-colors text-sm"
                                     >
                                         {link.label}
                                     </Link>
@@ -112,8 +112,8 @@ export default function Footer() {
                             ))}
                         </ul>
                         <div className="mt-8">
-                            <h4 className="text-lg font-semibold mb-4 text-white">Contact</h4>
-                            <p className="text-neutral-400">
+                            <h4 className="text-sm font-semibold mb-4 text-white uppercase tracking-wider">Contact</h4>
+                            <p className="text-neutral-400 text-sm">
                                 info@inkluvo.de
                                 <br />
                                 +49 (0) 123 456 789

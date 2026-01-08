@@ -2,7 +2,7 @@ import React, { forwardRef, ButtonHTMLAttributes } from 'react';
 import { cn } from '@/lib/utils';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-    variant?: 'primary' | 'secondary' | 'ghost' | 'outline';
+    variant?: 'primary' | 'secondary' | 'ghost' | 'outline' | 'dark';
     size?: 'sm' | 'md' | 'lg';
     icon?: React.ReactNode;
     iconPosition?: 'left' | 'right';
@@ -28,24 +28,24 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     ) => {
         const baseStyles = `
       inline-flex items-center justify-center gap-2
-      font-medium rounded-lg
-      transition-all duration-200 ease-out
+      font-semibold rounded-xl
+      transition-all duration-300 ease-out
       focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
       disabled:opacity-50 disabled:cursor-not-allowed
+      transform hover:scale-[1.02] active:scale-[0.98]
     `;
 
         const variants = {
             primary: `
-        bg-primary-600 text-white
-        hover:bg-primary-700
+        bg-primary-500 text-white
+        hover:bg-primary-600
         focus-visible:ring-primary-500
-        shadow-sm hover:shadow-md
+        shadow-lg shadow-primary-500/25 hover:shadow-xl hover:shadow-primary-500/30
       `,
             secondary: `
-        bg-secondary-500 text-white
-        hover:bg-secondary-600
-        focus-visible:ring-secondary-400
-        shadow-sm hover:shadow-md
+        bg-neutral-100 text-neutral-900
+        hover:bg-neutral-200
+        focus-visible:ring-neutral-400
       `,
             ghost: `
         bg-transparent text-neutral-700
@@ -53,17 +53,23 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         focus-visible:ring-neutral-300
       `,
             outline: `
-        bg-transparent text-primary-600
-        border-2 border-primary-600
-        hover:bg-primary-50
-        focus-visible:ring-primary-500
+        bg-transparent text-neutral-900
+        border-2 border-neutral-300
+        hover:bg-neutral-50 hover:border-neutral-400
+        focus-visible:ring-neutral-400
+      `,
+            dark: `
+        bg-neutral-900 text-white
+        hover:bg-neutral-800
+        focus-visible:ring-neutral-700
+        shadow-lg shadow-neutral-900/25 hover:shadow-xl hover:shadow-neutral-900/30
       `,
         };
 
         const sizes = {
-            sm: 'text-sm px-4 py-2',
-            md: 'text-base px-6 py-3',
-            lg: 'text-lg px-8 py-4',
+            sm: 'text-sm px-5 py-2.5',
+            md: 'text-base px-7 py-3.5',
+            lg: 'text-lg px-10 py-4',
         };
 
         return (
