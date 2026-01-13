@@ -9,6 +9,7 @@ interface HeroProps {
     badge?: string;
     title: string;
     titleHighlight?: string;
+    claim?: string;
     subtitle: string;
     primaryCTA?: {
         label: string;
@@ -23,15 +24,16 @@ interface HeroProps {
 export default function Hero({
     title,
     titleHighlight,
+    claim,
     subtitle,
     primaryCTA,
 }: HeroProps) {
     return (
-        <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-24 pb-16">
+        <section className="relative min-h-[90vh] flex flex-col items-center justify-center overflow-hidden pt-32 pb-16">
             {/* Content */}
             <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                 <AnimatedSection animation="fade-up" delay={0}>
-                    <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-neutral-900 mb-8 leading-[1.1]">
+                    <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-neutral-900 mb-6 leading-[1.1]">
                         {title}
                         {titleHighlight && (
                             <>
@@ -42,8 +44,16 @@ export default function Hero({
                     </h1>
                 </AnimatedSection>
 
+                {claim && (
+                    <AnimatedSection animation="fade-up" delay={50}>
+                        <p className="text-2xl md:text-3xl font-semibold text-neutral-800 mb-6 max-w-3xl mx-auto">
+                            {claim}
+                        </p>
+                    </AnimatedSection>
+                )}
+
                 <AnimatedSection animation="fade-up" delay={100}>
-                    <p className="text-lg md:text-xl text-neutral-500 mb-10 max-w-2xl mx-auto leading-relaxed">
+                    <p className="text-lg md:text-xl text-neutral-600 mb-10 max-w-3xl mx-auto leading-relaxed">
                         {subtitle}
                     </p>
                 </AnimatedSection>

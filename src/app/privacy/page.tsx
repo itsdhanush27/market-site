@@ -3,206 +3,171 @@ import SectionWrapper from '@/components/ui/SectionWrapper';
 
 export const metadata: Metadata = {
     title: 'Privacy Policy',
-    description: 'Privacy policy and data protection information for Inkluvo services.',
+    description: 'Privacy policy for Inkluvo. Learn how we handle your personal data.',
 };
 
 export default function PrivacyPage() {
     return (
         <>
-            <section className="pt-32 pb-8 bg-gradient-to-b from-white to-neutral-50">
-                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <h1 className="text-4xl font-bold text-neutral-900 mb-4">Privacy Policy</h1>
-                    <p className="text-neutral-600">
-                        Last updated: January 2024
-                    </p>
+            <section className="pt-32 pb-8 bg-gradient-to-b from-white via-primary-50/30 to-white">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h1 className="text-4xl md:text-5xl font-bold text-neutral-900 text-center">
+                        Privacy policy
+                    </h1>
                 </div>
             </section>
 
             <SectionWrapper background="white" className="py-12">
-                <div className="max-w-4xl mx-auto prose prose-neutral">
-                    <h2>1. Introduction</h2>
-                    <p>
-                        Inkluvo GmbH (&quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) is committed to protecting your
-                        privacy. This Privacy Policy explains how we collect, use, disclose,
-                        and safeguard your information when you visit our website or use our
-                        services.
+                <div className="max-w-4xl mx-auto prose prose-neutral prose-lg">
+
+                    {/* Section 1 */}
+                    <h2 className="text-xl font-bold text-neutral-900 mt-8 mb-4">1. General information</h2>
+                    <p className="text-neutral-600 mb-4">
+                        The protection of your personal data is an important concern for us.
+                        Below, we inform you about which personal data is processed when you visit this website and for
+                        what purpose.
+                    </p>
+                    <p className="text-neutral-600 mb-6">
+                        Personal data is treated confidentially and in accordance with statutory data protection
+                        regulations as well as this privacy policy.
                     </p>
 
-                    <h2>2. Data Controller</h2>
-                    <p>
-                        The data controller responsible for your personal data is:
+                    <hr className="my-8 border-neutral-200" />
+
+                    {/* Section 2 */}
+                    <h2 className="text-xl font-bold text-neutral-900 mt-8 mb-4">2. Responsible entity</h2>
+                    <p className="text-neutral-600 mb-4">
+                        The entity responsible for data processing on this website is:
                     </p>
-                    <p>
-                        <strong>Inkluvo GmbH</strong><br />
-                        Musterstraße 123<br />
-                        10115 Berlin, Germany<br />
-                        Email: privacy@inkluvo.de<br />
-                        Phone: +49 (0) 123 456 789
+                    <div className="bg-neutral-50 rounded-2xl p-6 mb-6">
+                        <p className="text-neutral-700">
+                            Inkluvo UG (limited liability)<br />
+                            Street, house number<br />
+                            Postal code, city<br />
+                            Email: datenschutz@inkluvo.de
+                        </p>
+                    </div>
+
+                    <hr className="my-8 border-neutral-200" />
+
+                    {/* Section 3 */}
+                    <h2 className="text-xl font-bold text-neutral-900 mt-8 mb-4">3. Processing of personal data when visiting the website</h2>
+                    <p className="text-neutral-600 mb-4">
+                        When you visit this website, information is automatically collected that your browser transmits to
+                        our server. This information is technically required in order to provide the website and ensure system security.
+                    </p>
+                    <p className="text-neutral-600 mb-4">This includes in particular:</p>
+                    <ul className="list-disc pl-6 text-neutral-600 mb-4">
+                        <li>IP address</li>
+                        <li>Date and time of the request</li>
+                        <li>Browser type and version</li>
+                        <li>Operating system</li>
+                        <li>Referrer URL</li>
+                    </ul>
+                    <p className="text-neutral-600 mb-6">
+                        This data is not merged with other data sources.
                     </p>
 
-                    <h2>3. Data We Collect</h2>
-                    <h3>3.1 Information You Provide</h3>
-                    <p>We may collect information that you voluntarily provide, including:</p>
-                    <ul>
-                        <li>Contact information (name, email address, phone number)</li>
-                        <li>Organization information (company name, role)</li>
-                        <li>Communication content (messages, inquiries)</li>
+                    <hr className="my-8 border-neutral-200" />
+
+                    {/* Section 4 */}
+                    <h2 className="text-xl font-bold text-neutral-900 mt-8 mb-4">4. Contact and demo request</h2>
+                    <p className="text-neutral-600 mb-4">
+                        If you contact us via the contact form, by email, or by other means, we process the personal data
+                        you provide in order to handle your request and contact you.
+                    </p>
+                    <p className="text-neutral-600 mb-4">In particular, the following data may be processed:</p>
+                    <ul className="list-disc pl-6 text-neutral-600 mb-4">
+                        <li>Name</li>
+                        <li>Organization</li>
+                        <li>Email address</li>
+                        <li>Phone number</li>
+                        <li>Content of your message</li>
+                    </ul>
+                    <p className="text-neutral-600 mb-6">
+                        The data is processed exclusively for the purpose of responding to your inquiry and, if applicable,
+                        arranging a demo appointment.
+                    </p>
+
+                    <hr className="my-8 border-neutral-200" />
+
+                    {/* Section 5 */}
+                    <h2 className="text-xl font-bold text-neutral-900 mt-8 mb-4">5. Purpose limitation and scope of processing</h2>
+                    <p className="text-neutral-600 mb-6">
+                        The processing of personal data on this website is purpose bound and limited to what is
+                        necessary for the respective inquiry. There is no independent, further, or purpose alien use of the data by Inkluvo.
+                    </p>
+
+                    <hr className="my-8 border-neutral-200" />
+
+                    {/* Section 6 */}
+                    <h2 className="text-xl font-bold text-neutral-900 mt-8 mb-4">6. Responsibility and data sovereignty when using the platform</h2>
+                    <p className="text-neutral-600 mb-4">
+                        Inkluvo is the responsible entity within the meaning of the General Data Protection Regulation for
+                        the processing of personal data in connection with this website and related contact.
+                    </p>
+                    <p className="text-neutral-600 mb-6">
+                        When organizations use the Inkluvo platform, data sovereignty over the processed content
+                        remains with the respective organizations. Inkluvo processes this data exclusively as a technical service provider and only within the scope
+                        of the provided functions.
+                    </p>
+
+                    <hr className="my-8 border-neutral-200" />
+
+                    {/* Section 7 */}
+                    <h2 className="text-xl font-bold text-neutral-900 mt-8 mb-4">7. Servers and hosting</h2>
+                    <p className="text-neutral-600 mb-6">
+                        Data processing takes place on servers within Germany. Only providers that meet the requirements of the General Data Protection Regulation are used.
+                    </p>
+
+                    <hr className="my-8 border-neutral-200" />
+
+                    {/* Section 8 */}
+                    <h2 className="text-xl font-bold text-neutral-900 mt-8 mb-4">8. Disclosure of data</h2>
+                    <p className="text-neutral-600 mb-4">Personal data is not disclosed to third parties unless:</p>
+                    <ul className="list-disc pl-6 text-neutral-600 mb-6">
+                        <li>this is necessary to process the request, or</li>
+                        <li>there is a legal obligation to do so.</li>
                     </ul>
 
-                    <h3>3.2 Automatically Collected Information</h3>
-                    <p>When you visit our website, we may automatically collect:</p>
-                    <ul>
-                        <li>Device and browser information</li>
-                        <li>IP address (anonymized)</li>
-                        <li>Usage data (pages visited, time spent)</li>
-                        <li>Cookies and similar technologies</li>
-                    </ul>
+                    <hr className="my-8 border-neutral-200" />
 
-                    <h2>4. How We Use Your Data</h2>
-                    <p>We use the collected information for the following purposes:</p>
-                    <ul>
-                        <li>To respond to your inquiries and requests</li>
-                        <li>To provide and improve our services</li>
-                        <li>To send relevant communications (with your consent)</li>
-                        <li>To analyze and improve our website</li>
-                        <li>To comply with legal obligations</li>
-                    </ul>
-
-                    <h2>5. Legal Basis for Processing</h2>
-                    <p>
-                        We process your personal data based on the following legal grounds
-                        under the GDPR:
+                    {/* Section 9 */}
+                    <h2 className="text-xl font-bold text-neutral-900 mt-8 mb-4">9. Rights of data subjects</h2>
+                    <p className="text-neutral-600 mb-4">
+                        Within the framework of the applicable legal provisions, you have the right to access, rectification,
+                        erasure, or restriction of processing, to object to processing, and to data portability of the
+                        personal data you have provided.
                     </p>
-                    <ul>
-                        <li><strong>Consent (Art. 6(1)(a) GDPR):</strong> When you have given
-                            explicit consent for specific processing activities</li>
-                        <li><strong>Contract (Art. 6(1)(b) GDPR):</strong> When processing is
-                            necessary for the performance of a contract</li>
-                        <li><strong>Legitimate Interest (Art. 6(1)(f) GDPR):</strong> When we
-                            have a legitimate business interest that does not override your rights</li>
-                        <li><strong>Legal Obligation (Art. 6(1)(c) GDPR):</strong> When we are
-                            required to process data by law</li>
-                    </ul>
-
-                    <h2>6. Data Sharing and Disclosure</h2>
-                    <p>
-                        We do not sell your personal data. We may share your information with:
-                    </p>
-                    <ul>
-                        <li>Service providers who assist in our operations (under strict data
-                            processing agreements)</li>
-                        <li>Professional advisors (lawyers, accountants) when necessary</li>
-                        <li>Government authorities when required by law</li>
-                    </ul>
-                    <p>
-                        All third parties are required to maintain the confidentiality and
-                        security of your data and may only process it for specified purposes.
+                    <p className="text-neutral-600 mb-6">
+                        You also have the right to lodge a complaint with a competent supervisory authority.
                     </p>
 
-                    <h2>7. International Data Transfers</h2>
-                    <p>
-                        Your data is processed and stored within the European Union. We do not
-                        transfer personal data outside the EU/EEA unless required and then only
-                        with appropriate safeguards in place (such as Standard Contractual
-                        Clauses or an adequacy decision).
+                    <hr className="my-8 border-neutral-200" />
+
+                    {/* Section 10 */}
+                    <h2 className="text-xl font-bold text-neutral-900 mt-8 mb-4">10. Data security</h2>
+                    <p className="text-neutral-600 mb-6">
+                        We implement technical and organizational measures to protect your data against loss,
+                        manipulation, and unauthorized access.
                     </p>
 
-                    <h2>8. Data Retention</h2>
-                    <p>
-                        We retain your personal data only for as long as necessary to fulfill
-                        the purposes for which it was collected, or as required by law.
-                        Specific retention periods include:
-                    </p>
-                    <ul>
-                        <li>Contact inquiries: 2 years after last interaction</li>
-                        <li>Contract data: Duration of contract + legal retention periods</li>
-                        <li>Marketing data: Until consent is withdrawn</li>
-                    </ul>
+                    <hr className="my-8 border-neutral-200" />
 
-                    <h2>9. Your Rights</h2>
-                    <p>
-                        Under the GDPR, you have the following rights regarding your personal data:
-                    </p>
-                    <ul>
-                        <li><strong>Right of Access:</strong> Request a copy of your personal data</li>
-                        <li><strong>Right to Rectification:</strong> Request correction of inaccurate data</li>
-                        <li><strong>Right to Erasure:</strong> Request deletion of your data</li>
-                        <li><strong>Right to Restrict Processing:</strong> Request limitation of processing</li>
-                        <li><strong>Right to Data Portability:</strong> Receive your data in a structured format</li>
-                        <li><strong>Right to Object:</strong> Object to processing based on legitimate interests</li>
-                        <li><strong>Right to Withdraw Consent:</strong> Withdraw consent at any time</li>
-                    </ul>
-                    <p>
-                        To exercise your rights, please contact us at privacy@inkluvo.de.
-                        We will respond within 30 days.
+                    {/* Section 11 */}
+                    <h2 className="text-xl font-bold text-neutral-900 mt-8 mb-4">11. Compliance with the General Data Protection Regulation</h2>
+                    <p className="text-neutral-600 mb-6">
+                        Inkluvo complies with the requirements of the General Data Protection Regulation and implements
+                        them consistently in the technical and organizational design of the website and the platform.
                     </p>
 
-                    <h2>10. Cookies</h2>
-                    <p>
-                        Our website uses cookies to enhance your experience. Types of cookies
-                        we use:
-                    </p>
-                    <ul>
-                        <li><strong>Essential Cookies:</strong> Required for basic website functionality</li>
-                        <li><strong>Analytics Cookies:</strong> Help us understand how visitors
-                            use our site (only with consent)</li>
-                        <li><strong>Preference Cookies:</strong> Remember your settings and preferences</li>
-                    </ul>
-                    <p>
-                        You can manage your cookie preferences through our cookie consent banner
-                        or your browser settings.
-                    </p>
+                    <hr className="my-8 border-neutral-200" />
 
-                    <h2>11. Security</h2>
-                    <p>
-                        We implement appropriate technical and organizational measures to
-                        protect your personal data, including:
-                    </p>
-                    <ul>
-                        <li>Encryption in transit (TLS) and at rest (AES-256)</li>
-                        <li>Access controls and authentication</li>
-                        <li>Regular security assessments</li>
-                        <li>Employee training on data protection</li>
-                    </ul>
-
-                    <h2>12. Children&apos;s Privacy</h2>
-                    <p>
-                        Our website and services are not directed at individuals under 16 years
-                        of age. We do not knowingly collect personal data from children.
-                    </p>
-
-                    <h2>13. Changes to This Policy</h2>
-                    <p>
-                        We may update this Privacy Policy from time to time. We will notify
-                        you of any material changes by posting the new policy on this page
-                        and updating the &quot;Last updated&quot; date.
-                    </p>
-
-                    <h2>14. Contact Us</h2>
-                    <p>
-                        If you have questions about this Privacy Policy or wish to exercise
-                        your rights, please contact:
-                    </p>
-                    <p>
-                        <strong>Data Protection Officer</strong><br />
-                        Inkluvo GmbH<br />
-                        Musterstraße 123<br />
-                        10115 Berlin, Germany<br />
-                        Email: privacy@inkluvo.de
-                    </p>
-
-                    <h2>15. Supervisory Authority</h2>
-                    <p>
-                        You have the right to lodge a complaint with a supervisory authority.
-                        The relevant authority for Inkluvo GmbH is:
-                    </p>
-                    <p>
-                        Berliner Beauftragte für Datenschutz und Informationsfreiheit<br />
-                        Friedrichstr. 219<br />
-                        10969 Berlin<br />
-                        Website: <a href="https://www.datenschutz-berlin.de"
-                            target="_blank" rel="noopener noreferrer" className="text-primary-600 hover:underline">
-                            www.datenschutz-berlin.de</a>
+                    {/* Section 12 */}
+                    <h2 className="text-xl font-bold text-neutral-900 mt-8 mb-4">12. Updates to this privacy policy</h2>
+                    <p className="text-neutral-600 mb-6">
+                        This privacy policy may be updated to reflect legal requirements or changes to the website or
+                        platform.
                     </p>
                 </div>
             </SectionWrapper>

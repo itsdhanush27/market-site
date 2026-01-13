@@ -1,0 +1,75 @@
+{
+    "home": {
+        "hero": {
+            "title": "Digital support for organizations in child and youth welfare",
+            "subtitle": "More time for people. Systems that support.",
+            "description": "Inkluvo is a platform for documentation, planning, and organization in child and youth welfare – with AI as an assistive tool and clear human responsibility."
+        },
+        "coreMessage": {
+            "title": "Working for what matters",
+            "body": "Work in child and youth welfare is demanding; Inkluvo addresses structural tensions like time-intensive documentation by providing a coherent platform where AI acts as a transparent, assistive tool."
+        }
+    },
+    "ai": {
+        "hub": {
+            "title": "Artificial Intelligence at Inkluvo",
+            "description": "AI is an assistive tool to bring structure to information and create clarity in complex workflows while professional responsibility remains indivisible."
+        },
+        "reportCreation": {
+            "title": "AI supported report creation",
+            "description": "Structured preparation instead of automated evaluation.",
+            "workflow": "AI structures information from everyday work, which professionals then review, supplement, and approve.",
+            "benefits": "Helps manage high organizational pressure by meaningfully pre-structuring content in a traceable way.",
+            "future": "Voice input as additional support for report creation."
+        },
+        "staffingPlanning": {
+            "title": "AI assisted staffing and shift planning",
+            "description": "Suggestions based on criteria, with decisions made by people.",
+            "workflow": "Records availabilities and framework conditions; AI prepares proposals; humans make the final decision.",
+            "benefits": "Considers complex criteria like qualifications and legal frameworks simultaneously without hidden automation."
+        }
+    },
+    "platform": {
+        "philosophy": "A connected system, not isolated modules, based on a shared data foundation.",
+        "functionalAreas": [
+            {
+                "title": "Client management",
+                "description": "Digital client records, measures, and progress tracking."
+            },
+            {
+                "title": "Documentation & reporting",
+                "description": "Structured templates and AI assistance."
+            },
+            {
+                "title": "Planning of work/time",
+                "description": "Interlocking staffing, shift planning, and time accounts."
+            },
+            {
+                "title": "Services & billing",
+                "description": "Transparent documentation of service hours and travel."
+            },
+            {
+                "title": "Budget & cost management",
+                "description": "Audit-compliant cash and budget management."
+            },
+            {
+                "title": "Staff management",
+                "description": "Digital staff records and task management."
+            },
+            {
+                "title": "Analytics & controlling",
+                "description": "Individual dashboards and utilization analyses."
+            }
+        ]
+    },
+    "security": {
+        "gdpr": "Data sovereignty remains with the organization; Inkluvo processes data only as necessary.",
+        "infrastructure": "All data processing occurs on servers located in Germany.",
+        "traceability": "Changes to relevant content are traceable, ensuring transparency and compliance.",
+        "accessControl": "Clear role and permission concepts to limit access to only what is necessary."
+    },
+    "about": {
+        "mission": "Created from the conviction that digital systems should support, not displace, professional work.",
+        "philosophy": "Continuous development in partnership with the sector to create sustainable structures and traceable system logic."
+    }
+}

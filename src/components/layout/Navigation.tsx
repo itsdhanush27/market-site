@@ -6,9 +6,10 @@ import { cn } from '@/lib/utils';
 import Button from '@/components/ui/Button';
 
 const navLinks = [
-    { label: 'Features', href: '#features' },
-    { label: 'Benefits', href: '#benefits' },
-    { label: 'FAQ', href: '#faq' },
+    { label: 'AI Hub', href: '/ai' },
+    { label: 'Platform', href: '/platform' },
+    { label: 'Security & Data Protection', href: '/security' },
+    { label: 'About', href: '/about' },
     { label: 'Contact', href: '/contact' },
 ];
 

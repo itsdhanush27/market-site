@@ -10,7 +10,7 @@ const footerLinks = {
     ],
     company: [
         { label: 'About Inkluvo', href: '/about' },
-        { label: 'Security', href: '/security' },
+        { label: 'Security & Data Protection', href: '/security' },
         { label: 'Contact', href: '/contact' },
     ],
     legal: [

@@ -1,0 +1,16 @@
+import { NextResponse } from 'next/server';
+import fs from 'fs';
+import path from 'path';
+
+export async function GET() {
+    try {
+        const filePath = path.join(process.cwd(), 'public', 'content.json');
+        const fileContent = fs.readFileSync(filePath, 'utf8');
+        const content = JSON.parse(fileContent);
+
+        return NextResponse.json(content);
+    } catch (error) {
+        console.error('Error reading content.json:', error);
+        return NextResponse.json({ error: 'Failed to load content' }, { status: 500 });
+    }
+}

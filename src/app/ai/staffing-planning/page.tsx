@@ -1,286 +1,119 @@
-import { Metadata } from 'next';
+'use client';
+
+import React, { useState } from 'react';
 import SectionWrapper from '@/components/ui/SectionWrapper';
-import Card from '@/components/ui/Card';
-import ExpandableDetails from '@/components/ui/ExpandableDetails';
 import CTABanner from '@/components/sections/CTABanner';
-import Badge from '@/components/ui/Badge';
-
-export const metadata: Metadata = {
-    title: 'AI Assisted Staffing & Shift Planning',
-    description: 'Optimize workforce scheduling with AI-assisted shift planning. Smart recommendations with human oversight.',
-};
-
-const features = [
-    {
-        title: 'Intelligent Shift Optimization',
-        description: 'AI analyzes patterns and constraints to suggest optimal shift distributions that balance workload and preferences.',
-        icon: (
-            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
-        ),
-    },
-    {
-        title: 'Qualification Matching',
-        description: 'Automatically considers staff qualifications, certifications, and experience when suggesting assignments.',
-        icon: (
-            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
-            </svg>
-        ),
-    },
-    {
-        title: 'Compliance Checking',
-        description: 'Automated validation against labor laws, rest periods, and organizational policies.',
-        icon: (
-            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-            </svg>
-        ),
-    },
-    {
-        title: 'Fair Distribution',
-        description: 'Ensures equitable distribution of popular and less popular shifts across the team.',
-        icon: (
-            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
-            </svg>
-        ),
-    },
-    {
-        title: 'Preference Consideration',
-        description: 'Takes staff preferences into account while balancing organizational needs.',
-        icon: (
-            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-            </svg>
-        ),
-    },
-    {
-        title: 'Absence Management',
-        description: 'Quickly find qualified replacements when unexpected absences occur.',
-        icon: (
-            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
-            </svg>
-        ),
-    },
-];
-
-const benefits = [
-    {
-        metric: '40%',
-        label: 'Less time spent on scheduling',
-    },
-    {
-        metric: '95%',
-        label: 'Compliance accuracy',
-    },
-    {
-        metric: '30%',
-        label: 'Reduction in scheduling conflicts',
-    },
-    {
-        metric: '25%',
-        label: 'Improvement in staff satisfaction',
-    },
-];
+import Hero from '@/components/sections/Hero';
+import Button from '@/components/ui/Button';
+import AnimatedSection from '@/components/ui/AnimatedSection';
 
 export default function StaffingPlanningPage() {
+    const [showDetails, setShowDetails] = useState(false);
+
     return (
         <>
-            {/* Hero Section */}
-            <section className="pt-32 pb-16 bg-gradient-to-b from-white via-secondary-50/30 to-white">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="max-w-3xl">
-                        <Badge variant="secondary" size="md" className="mb-6">
-                            AI Staffing & Planning
-                        </Badge>
-                        <h1 className="text-4xl md:text-5xl font-bold text-neutral-900 mb-6">
-                            Optimize Schedules with
-                            <span className="text-gradient block">Intelligent Assistance</span>
-                        </h1>
-                        <p className="text-xl text-neutral-600 leading-relaxed">
-                            AI-powered shift planning that considers qualifications, compliance,
-                            and fairness — while keeping scheduling decisions in human hands.
-                        </p>
-                    </div>
-                </div>
-            </section>
+            <Hero
+                title="Artificial Intelligence in day to day work with Inkluvo"
+                subtitle="How AI at Inkluvo supports day to day work, along typical workflows in child and youth welfare. Supportive, traceable, and under human responsibility."
+            />
 
-            {/* Benefits Metrics */}
-            <SectionWrapper background="white" className="py-12">
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-                    {benefits.map((benefit, index) => (
-                        <div key={index} className="text-center">
-                            <div className="text-4xl md:text-5xl font-bold text-primary-600 mb-2">
-                                {benefit.metric}
-                            </div>
-                            <div className="text-neutral-600 text-sm">
-                                {benefit.label}
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </SectionWrapper>
-
-            {/* How It Works */}
-            <SectionWrapper background="light">
-                <div className="text-center mb-12">
-                    <h2 className="text-3xl font-bold text-neutral-900 mb-4">
-                        How It Works
-                    </h2>
-                    <p className="text-xl text-neutral-600 max-w-3xl mx-auto">
-                        Simple, transparent, always with human oversight.
-                    </p>
-                </div>
-
+            <SectionWrapper background="white" className="py-24">
                 <div className="max-w-4xl mx-auto">
-                    <div className="relative">
-                        {/* Timeline line */}
-                        <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-primary-200 hidden md:block" />
+                    <AnimatedSection animation="fade-up">
+                        <div className="bg-secondary-50 rounded-[40px] p-8 md:p-16 border border-secondary-100">
+                            <h2 className="text-3xl md:text-4xl font-bold text-neutral-900 mb-12">
+                                AI assisted staffing and shift planning
+                            </h2>
 
-                        {[
-                            {
-                                step: '01',
-                                title: 'Define Requirements',
-                                description: 'Set your staffing needs, required qualifications, and scheduling constraints.',
-                            },
-                            {
-                                step: '02',
-                                title: 'AI Analysis',
-                                description: 'The AI analyzes available staff, preferences, compliance rules, and historical patterns.',
-                            },
-                            {
-                                step: '03',
-                                title: 'Review Suggestions',
-                                description: 'Review AI-generated schedule suggestions with clear explanations for each recommendation.',
-                            },
-                            {
-                                step: '04',
-                                title: 'Approve & Adjust',
-                                description: 'Accept, modify, or reject suggestions. You have full control over the final schedule.',
-                            },
-                            {
-                                step: '05',
-                                title: 'Publish & Notify',
-                                description: 'Publish the approved schedule and automatically notify affected staff members.',
-                            },
-                        ].map((item, index) => (
-                            <div key={index} className="relative flex gap-6 pb-8 last:pb-0">
-                                <div className="w-16 h-16 bg-primary-600 rounded-full flex items-center justify-center text-white font-bold text-lg flex-shrink-0 z-10">
-                                    {item.step}
+                            <div className="grid md:grid-cols-2 gap-12 mb-12">
+                                <div>
+                                    <h3 className="text-xl font-bold text-secondary-600 mb-6 uppercase tracking-wider">What AI does here</h3>
+                                    <ul className="space-y-4">
+                                        {[
+                                            'brings together relevant planning information',
+                                            'takes defined criteria into account',
+                                            'makes planning variants visible'
+                                        ].map((item, idx) => (
+                                            <li key={idx} className="flex items-start gap-3 text-lg text-neutral-700">
+                                                <svg className="w-6 h-6 text-secondary-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                                                </svg>
+                                                {item}
+                                            </li>
+                                        ))}
+                                    </ul>
                                 </div>
-                                <div className="pt-3">
-                                    <h3 className="text-xl font-semibold text-neutral-900 mb-2">
-                                        {item.title}
-                                    </h3>
-                                    <p className="text-neutral-600">
-                                        {item.description}
-                                    </p>
+
+                                <div>
+                                    <h3 className="text-xl font-bold text-neutral-900 mb-6 uppercase tracking-wider">What remains with people</h3>
+                                    <ul className="space-y-4">
+                                        {[
+                                            'review and adjustment',
+                                            'decision on the final staffing and shift plan'
+                                        ].map((item, idx) => (
+                                            <li key={idx} className="flex items-start gap-3 text-lg text-neutral-700">
+                                                <svg className="w-6 h-6 text-green-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                                                </svg>
+                                                {item}
+                                            </li>
+                                        ))}
+                                    </ul>
                                 </div>
                             </div>
-                        ))}
-                    </div>
-                </div>
-            </SectionWrapper>
 
-            {/* Features Grid */}
-            <SectionWrapper background="white">
-                <div className="text-center mb-12">
-                    <h2 className="text-3xl font-bold text-neutral-900 mb-4">
-                        Key Features
-                    </h2>
-                </div>
+                            <div className="text-center">
+                                <Button
+                                    variant="outline"
+                                    size="lg"
+                                    onClick={() => setShowDetails(!showDetails)}
+                                    className="mb-8"
+                                >
+                                    {showDetails ? 'Hide details' : 'Show details'}
+                                    <svg className={`w-4 h-4 ml-2 transition-transform duration-300 ${showDetails ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </Button>
 
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {features.map((feature, index) => (
-                        <Card key={index} variant="bordered" padding="md">
-                            <div className="w-12 h-12 bg-secondary-100 rounded-xl flex items-center justify-center text-secondary-600 mb-4">
-                                {feature.icon}
-                            </div>
-                            <h3 className="text-lg font-semibold text-neutral-900 mb-2">
-                                {feature.title}
-                            </h3>
-                            <p className="text-neutral-600 text-sm leading-relaxed">
-                                {feature.description}
-                            </p>
-                        </Card>
-                    ))}
-                </div>
-            </SectionWrapper>
-
-            {/* Important Notice */}
-            <SectionWrapper background="light">
-                <div className="max-w-4xl mx-auto">
-                    <div className="bg-secondary-50 border border-secondary-100 rounded-2xl p-8">
-                        <div className="flex items-start gap-4">
-                            <div className="flex-shrink-0 w-12 h-12 bg-secondary-100 rounded-full flex items-center justify-center">
-                                <svg className="w-6 h-6 text-secondary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                </svg>
-                            </div>
-                            <div>
-                                <h3 className="text-xl font-semibold text-secondary-900 mb-2">
-                                    Human Oversight Required
-                                </h3>
-                                <p className="text-secondary-700 leading-relaxed">
-                                    All AI-generated schedules are suggestions only. Final approval
-                                    always requires a qualified staff member to review and confirm.
-                                    The system is designed to assist scheduling decisions, not make
-                                    them autonomously.
-                                </p>
+                                {showDetails && (
+                                    <AnimatedSection animation="fade-up" className="text-left mt-8 p-8 bg-white rounded-3xl border border-neutral-100 shadow-sm">
+                                        <div className="prose prose-neutral prose-lg max-w-none text-neutral-600 space-y-6">
+                                            <p>
+                                                Staffing and shift planning in child and youth welfare is organizationally demanding. Availabilities, qualifications, legal frameworks, and individual situations must be considered simultaneously. Decisions are often made under time pressure and with a high need for coordination.
+                                            </p>
+                                            <p>
+                                                With Inkluvo, you use artificial intelligence to provide preparatory support for staffing and shift planning. AI helps to bring together relevant information, take defined criteria into account, and make possible planning variants visible. It does not create automatic plans and does not make decisions about people, but supports orientation in complex planning situations.
+                                            </p>
+                                            <p>
+                                                In everyday work, availabilities and relevant framework conditions are first recorded. On this basis, AI supports the preparation of possible proposals. These proposals serve as a foundation for further planning and can be reviewed, adjusted, or discarded. The decision on the final staffing and shift plan deliberately remains with the responsible persons.
+                                            </p>
+                                            <p>
+                                                All steps in staffing and shift planning remain traceable. Criteria, assumptions, and proposals are transparently visible. There is no hidden automation, and responsibility for planning and decision making remains with people at all times.
+                                            </p>
+                                        </div>
+                                    </AnimatedSection>
+                                )}
                             </div>
                         </div>
-                    </div>
+                    </AnimatedSection>
                 </div>
             </SectionWrapper>
 
-            {/* Technical Details */}
-            <SectionWrapper background="white">
-                <div className="text-center mb-12">
-                    <h2 className="text-3xl font-bold text-neutral-900 mb-4">
-                        Technical Details
-                    </h2>
-                </div>
-
-                <div className="max-w-3xl mx-auto">
-                    <ExpandableDetails title="What data does the AI consider?">
-                        <p className="mb-4">
-                            The AI considers staff availability, qualifications, certifications,
-                            working hour regulations, rest period requirements, historical patterns,
-                            and stated preferences.
-                        </p>
-                        <p>
-                            Sensitive personal data beyond what is necessary for scheduling is
-                            never processed by the AI.
-                        </p>
-                    </ExpandableDetails>
-
-                    <ExpandableDetails title="How does compliance checking work?">
-                        <p>
-                            The system is configured with applicable labor laws and organizational
-                            policies. Every suggested schedule is automatically validated against
-                            these rules before being presented. Non-compliant suggestions are
-                            flagged with explanations.
-                        </p>
-                    </ExpandableDetails>
-
-                    <ExpandableDetails title="Can staff submit preferences?">
-                        <p>
-                            Yes. Staff can submit availability, shift preferences, and time-off
-                            requests through the platform. The AI considers these preferences
-                            when generating suggestions while balancing organizational needs.
-                        </p>
-                    </ExpandableDetails>
-
-                    <ExpandableDetails title="How are emergency replacements handled?">
-                        <p>
-                            When unexpected absences occur, the AI can quickly suggest qualified
-                            replacements based on availability, qualifications, and fairness
-                            metrics. Urgent requests can be sent to available staff with one click.
-                        </p>
-                    </ExpandableDetails>
+            {/* Section 3: Outlook */}
+            <SectionWrapper background="light" className="py-24">
+                <div className="max-w-4xl mx-auto px-4">
+                    <AnimatedSection animation="fade-up">
+                        <div className="text-center group">
+                            <h2 className="text-3xl md:text-4xl font-bold text-neutral-900 mb-8 transition-colors group-hover:text-primary-600">
+                                Section 3: Outlook: voice input as additional support
+                            </h2>
+                            <div className="prose prose-neutral prose-lg max-w-2xl mx-auto text-neutral-600 space-y-4">
+                                <p>In the future, report creation can also be supported through voice input.</p>
+                                <p>Content can be captured by voice and then reviewed, supplemented, and approved.</p>
+                                <p className="font-semibold text-neutral-800">The same principle applies here: AI provides preparatory support. Responsibility remains with people.</p>
+                            </div>
+                        </div>
+                    </AnimatedSection>
                 </div>
             </SectionWrapper>
 
