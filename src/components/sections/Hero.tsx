@@ -29,125 +29,159 @@ export default function Hero({
     primaryCTA,
 }: HeroProps) {
     return (
-        <section className="relative min-h-[90vh] flex flex-col items-center justify-center overflow-hidden pt-32 pb-16">
+        <section className="relative min-h-[90vh] sm:min-h-[85vh] flex items-center overflow-hidden pt-24 sm:pt-20 pb-12 sm:pb-16 bg-background-sage">
+            <div className="absolute inset-0 opacity-20">
+                <div className="absolute top-20 left-10 w-64 h-64 sm:w-96 sm:h-96 bg-white/30 rounded-full blur-3xl"></div>
+                <div className="absolute bottom-20 right-10 w-64 h-64 sm:w-96 sm:h-96 bg-white/20 rounded-full blur-3xl"></div>
+            </div>
+            
             {/* Content */}
-            <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <AnimatedSection animation="fade-up" delay={0}>
-                    <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-neutral-900 mb-6 leading-[1.1]">
-                        {title}
-                        {titleHighlight && (
-                            <>
-                                {' '}
-                                <span className="text-highlight">{titleHighlight}</span>
-                            </>
-                        )}
-                    </h1>
-                </AnimatedSection>
+            <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 grid lg:grid-cols-2 gap-8 sm:gap-12 items-center w-full">
+                {/* Left: Hero Text */}
+                <div className="text-left">
+                    <AnimatedSection animation="fade-up" delay={0}>
+                        <div className="inline-flex flex-wrap items-center gap-2 mb-6 px-3 sm:px-4 py-2 bg-white/40 backdrop-blur-sm rounded-full">
+                            <span className="text-xs sm:text-sm text-neutral-700 font-medium">Digital software for child and youth welfare</span>
+                            <Link href="/about" className="text-xs sm:text-sm text-neutral-900 font-semibold hover:underline whitespace-nowrap">
+                                Learn more →
+                            </Link>
+                        </div>
+                    </AnimatedSection>
 
-                {claim && (
-                    <AnimatedSection animation="fade-up" delay={50}>
-                        <p className="text-2xl md:text-3xl font-semibold text-neutral-800 mb-6 max-w-3xl mx-auto">
-                            {claim}
+                    <AnimatedSection animation="fade-up" delay={100}>
+                        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-4 sm:mb-6 leading-[1.15] sm:leading-[1.1] tracking-tight">
+                            More time for
+                            <br />
+                            <span className="font-serif italic">educational work</span>. Less
+                            <br className="hidden sm:block" />
+                            <span className="sm:inline"> </span>administrative work.
+                        </h1>
+                    </AnimatedSection>
+
+                    <AnimatedSection animation="fade-up" delay={200}>
+                        <p className="text-base sm:text-lg text-white/90 mb-8 max-w-xl leading-relaxed">
+                            Our software helps child and youth welfare organizations to organize
                         </p>
                     </AnimatedSection>
-                )}
+                </div>
 
-                <AnimatedSection animation="fade-up" delay={100}>
-                    <p className="text-lg md:text-xl text-neutral-600 mb-10 max-w-3xl mx-auto leading-relaxed">
-                        {subtitle}
-                    </p>
-                </AnimatedSection>
+                {/* Right: Inbox/Dashboard Mock */}
+                <AnimatedSection animation="fade-up" delay={300}>
+                    <div className="bg-white rounded-xl sm:rounded-2xl shadow-2xl overflow-hidden max-w-md mx-auto lg:ml-auto w-full">
+                        {/* Inbox Header */}
+                        <div className="border-b border-neutral-200 p-4">
+                            <div className="flex items-center justify-between mb-4">
+                                <div className="flex items-center gap-2">
+                                    <div className="w-6 h-6 bg-neutral-900 rounded flex items-center justify-center">
+                                        <svg className="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none">
+                                            <rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" transform="rotate(45 12 12)" />
+                                        </svg>
+                                    </div>
+                                    <span className="font-semibold text-neutral-900">CloudStar</span>
+                                    <svg className="w-4 h-4 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </div>
+                                <button className="text-neutral-400 hover:text-neutral-600">
+                                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
+                                    </svg>
+                                </button>
+                            </div>
+                            
+                            {/* Search */}
+                            <div className="flex items-center gap-2 px-3 py-2 bg-neutral-50 rounded-lg">
+                                <svg className="w-4 h-4 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                </svg>
+                                <span className="text-sm text-neutral-400">Search</span>
+                                <span className="ml-auto text-xs text-neutral-400">⌘K</span>
+                            </div>
+                        </div>
 
-                <AnimatedSection animation="fade-up" delay={200}>
-                    {primaryCTA && (
-                        <Link href={primaryCTA.href}>
-                            <Button variant="dark" size="lg">
-                                {primaryCTA.label}
-                            </Button>
-                        </Link>
-                    )}
+                        {/* Inbox Navigation */}
+                        <div className="p-3 space-y-1">
+                            <div className="flex items-center justify-between px-3 py-2 bg-neutral-50 rounded-lg">
+                                <div className="flex items-center gap-2">
+                                    <svg className="w-4 h-4 text-neutral-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                    </svg>
+                                    <span className="text-sm font-medium text-neutral-900">My Inbox</span>
+                                </div>
+                                <span className="text-xs bg-neutral-200 text-neutral-600 px-2 py-0.5 rounded-full">6</span>
+                            </div>
+                            
+                            <div className="flex items-center justify-between px-3 py-2 hover:bg-neutral-50 rounded-lg transition-colors">
+                                <div className="flex items-center gap-2">
+                                    <svg className="w-4 h-4 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                                    </svg>
+                                    <span className="text-sm text-neutral-600">Unassigned</span>
+                                </div>
+                                <span className="text-xs text-neutral-400">10</span>
+                            </div>
+
+                            <div className="flex items-center justify-between px-3 py-2 hover:bg-neutral-50 rounded-lg transition-colors">
+                                <div className="flex items-center gap-2">
+                                    <svg className="w-4 h-4 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    <span className="text-sm text-neutral-600">Assigned</span>
+                                </div>
+                                <span className="text-xs text-neutral-400">3</span>
+                            </div>
+
+                            <div className="flex items-center justify-between px-3 py-2 hover:bg-neutral-50 rounded-lg transition-colors">
+                                <div className="flex items-center gap-2">
+                                    <svg className="w-4 h-4 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                                    </svg>
+                                    <span className="text-sm text-neutral-600">Drafts</span>
+                                </div>
+                                <span className="text-xs text-neutral-400">1</span>
+                            </div>
+
+                            <div className="flex items-center justify-between px-3 py-2 hover:bg-neutral-50 rounded-lg transition-colors">
+                                <div className="flex items-center gap-2">
+                                    <svg className="w-4 h-4 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+                                    </svg>
+                                    <span className="text-sm text-neutral-600">Archived</span>
+                                </div>
+                            </div>
+
+                            <div className="flex items-center justify-between px-3 py-2 hover:bg-neutral-50 rounded-lg transition-colors">
+                                <div className="flex items-center gap-2">
+                                    <svg className="w-4 h-4 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                    </svg>
+                                    <span className="text-sm text-neutral-600">Spam</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Recent Item Preview */}
+                        <div className="border-t border-neutral-200 p-4 bg-neutral-50">
+                            <h4 className="text-sm font-semibold text-neutral-900 mb-3">Your Inbox</h4>
+                            <div className="space-y-3">
+                                <div className="bg-white p-3 rounded-lg border border-neutral-200">
+                                    <div className="flex items-start gap-2 mb-1">
+                                        <div className="w-1 h-1 rounded-full bg-primary-500 mt-2"></div>
+                                        <div className="flex-1">
+                                            <p className="text-sm font-medium text-neutral-900">Trouble connecting Slack integration</p>
+                                            <p className="text-xs text-neutral-500 mt-1">Our team is trying to connect Slack with CloudStar, but the authorization proces...</p>
+                                            <div className="flex items-center gap-2 mt-2">
+                                                <div className="w-5 h-5 bg-neutral-900 rounded-full"></div>
+                                                <span className="text-xs text-neutral-500">Peter is responding...</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </AnimatedSection>
             </div>
-
-            {/* Floating Bento Cards - Inkluvo Features */}
-            <AnimatedSection animation="fade-up" delay={300} className="w-full max-w-6xl mx-auto px-4 mt-16">
-                <div className="relative">
-                    {/* Main Card Container */}
-                    <div className="grid grid-cols-12 gap-4 md:gap-6">
-                        {/* AI Documentation Card */}
-                        <div className="col-span-12 md:col-span-4 card-mota p-6 transform transition-all duration-500 hover:scale-[1.02] hover:shadow-xl animate-float" style={{ animationDelay: '0s' }}>
-                            <div className="flex items-center gap-2 mb-3">
-                                <div className="w-8 h-8 rounded-lg bg-primary-500 flex items-center justify-center">
-                                    <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                                    </svg>
-                                </div>
-                                <span className="text-sm font-semibold text-neutral-900">Smart Reports</span>
-                            </div>
-                            <p className="text-xs text-neutral-500 mb-4">AI-assisted documentation</p>
-                            <div className="space-y-2">
-                                <div className="h-2 bg-neutral-100 rounded-full overflow-hidden">
-                                    <div className="h-full bg-primary-500 rounded-full w-4/5 animate-pulse"></div>
-                                </div>
-                                <div className="flex justify-between text-xs text-neutral-500">
-                                    <span>Processing</span>
-                                    <span className="text-primary-600 font-medium">80%</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Shift Planning Card */}
-                        <div className="col-span-12 md:col-span-4 card-mota p-6 transform transition-all duration-500 hover:scale-[1.02] hover:shadow-xl animate-float" style={{ animationDelay: '0.3s' }}>
-                            <div className="flex items-center gap-2 mb-3">
-                                <div className="w-8 h-8 rounded-lg bg-highlight flex items-center justify-center">
-                                    <svg className="w-4 h-4 text-neutral-900" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                    </svg>
-                                </div>
-                                <span className="text-sm font-semibold text-neutral-900">Shift Optimizer</span>
-                            </div>
-                            <p className="text-xs text-neutral-500 mb-4">AI-powered scheduling</p>
-                            <div className="flex gap-1">
-                                {['M', 'Tu', 'W', 'Th', 'F'].map((day, i) => (
-                                    <div key={i} className={`flex-1 h-8 rounded ${i === 0 || i === 3 ? 'bg-primary-500' : i === 2 ? 'bg-highlight' : 'bg-neutral-100'}`}></div>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* Security Card */}
-                        <div className="col-span-12 md:col-span-4 card-mota p-6 transform transition-all duration-500 hover:scale-[1.02] hover:shadow-xl animate-float" style={{ animationDelay: '0.6s' }}>
-                            <div className="flex items-center gap-2 mb-3">
-                                <div className="w-8 h-8 rounded-lg bg-green-500 flex items-center justify-center">
-                                    <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                                    </svg>
-                                </div>
-                                <span className="text-sm font-semibold text-neutral-900">GDPR Secure</span>
-                            </div>
-                            <p className="text-xs text-neutral-500 mb-4">Data hosted in Germany</p>
-                            <div className="flex items-center gap-2 text-xs">
-                                <div className="w-2 h-2 rounded-full bg-green-500"></div>
-                                <span className="text-green-600 font-medium">All systems secure</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Floating AI Badge */}
-                    <div className="hidden lg:block absolute -right-4 top-1/2 -translate-y-1/2">
-                        <div className="card-mota p-4 flex items-center gap-3 shadow-xl animate-float" style={{ animationDelay: '0.9s' }}>
-                            <div className="w-10 h-10 bg-gradient-to-br from-primary-400 to-primary-600 rounded-xl flex items-center justify-center">
-                                <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                                </svg>
-                            </div>
-                            <div>
-                                <p className="text-sm font-medium text-neutral-900">AI Ready</p>
-                                <p className="text-xs text-neutral-500">Human in control</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </AnimatedSection>
         </section>
     );
 }

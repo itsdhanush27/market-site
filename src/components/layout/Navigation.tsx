@@ -6,11 +6,10 @@ import { cn } from '@/lib/utils';
 import Button from '@/components/ui/Button';
 
 const navLinks = [
-    { label: 'AI Hub', href: '/ai' },
-    { label: 'Platform', href: '/platform' },
-    { label: 'Security & Data Protection', href: '/security' },
-    { label: 'About', href: '/about' },
-    { label: 'Contact', href: '/contact' },
+    { label: 'functions', href: '/platform' },
+    { label: 'Prices', href: '/pricing' },
+    { label: 'FAQ', href: '/faq' },
+    { label: 'contact', href: '/contact' },
 ];
 
 export default function Navigation() {
@@ -27,52 +26,72 @@ export default function Navigation() {
 
     return (
         <>
-            {/* Initial Header - Only visible at top */}
-            <header
-                className={cn(
-                    'fixed top-0 left-0 right-0 z-50 transition-all duration-500',
-                    isScrolled ? 'opacity-0 pointer-events-none' : 'opacity-100'
-                )}
-            >
-                <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            {/* Main Header - Clean Notion Style */}
+            <header className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-neutral-200/50">
+                <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-3 sm:py-4">
                     <div className="flex items-center justify-between">
-                        {/* Logo */}
-                        <Link href="/" className="flex items-center gap-3">
-                            <div className="w-11 h-11 bg-neutral-900 rounded-xl flex items-center justify-center">
-                                <svg className="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none">
+                        {/* Left: Logo (Mobile First) */}
+                        <Link href="/" className="flex lg:hidden items-center gap-2 z-10">
+                            <div className="w-7 h-7 bg-neutral-900 dark:bg-neutral-100 rounded flex items-center justify-center">
+                                <svg className="w-4 h-4 text-white dark:text-neutral-900" viewBox="0 0 24 24" fill="none">
                                     <rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" transform="rotate(45 12 12)" />
                                 </svg>
                             </div>
-                            <span className="text-2xl font-bold text-neutral-900 font-heading">
+                            <span className="text-lg font-semibold text-neutral-900 dark:text-white">
                                 Inkluvo
                             </span>
                         </Link>
 
-                        {/* Desktop Navigation */}
-                        <div className="hidden lg:flex items-center gap-10">
+                        {/* Left: Navigation Links (Desktop) */}
+                        <div className="hidden lg:flex items-center gap-6 xl:gap-8">
                             {navLinks.map((link) => (
                                 <Link
                                     key={link.label}
                                     href={link.href}
-                                    className="text-neutral-600 hover:text-neutral-900 transition-colors font-medium"
+                                    className="text-sm text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white transition-colors font-normal"
                                 >
                                     {link.label}
                                 </Link>
                             ))}
                         </div>
 
-                        {/* CTA Button */}
-                        <div className="hidden lg:block">
-                            <Link href="/contact">
-                                <Button variant="dark" size="md">
-                                    Request a Demo
+                        {/* Center: Logo (Desktop) */}
+                        <Link href="/" className="hidden lg:flex absolute left-1/2 -translate-x-1/2 items-center gap-2">
+                            <div className="w-7 h-7 bg-neutral-900 dark:bg-neutral-100 rounded flex items-center justify-center">
+                                <svg className="w-4 h-4 text-white dark:text-neutral-900" viewBox="0 0 24 24" fill="none">
+                                    <rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" transform="rotate(45 12 12)" />
+                                </svg>
+                            </div>
+                            <span className="text-lg font-semibold text-neutral-900 dark:text-white">
+                                Inkluvo
+                            </span>
+                        </Link>
+
+                        {/* Right: Language, Auth (Desktop) */}
+                        <div className="hidden lg:flex items-center gap-3 xl:gap-4">
+                            {/* Language Toggle */}
+                            <button className="p-2 hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded-lg transition-colors">
+                                <svg className="w-5 h-5 text-neutral-600 dark:text-neutral-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+                                </svg>
+                            </button>
+
+                            {/* Register */}
+                            <Link href="/login" className="text-sm text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white transition-colors font-normal">
+                                Register
+                            </Link>
+
+                            {/* Get Started Button */}
+                            <Link href="/register">
+                                <Button variant="primary" size="sm">
+                                    Get Started
                                 </Button>
                             </Link>
                         </div>
 
                         {/* Mobile Menu Button */}
                         <button
-                            className="lg:hidden p-2 text-neutral-900"
+                            className="lg:hidden p-2 text-neutral-900 dark:text-white z-10"
                             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                             aria-label="Toggle menu"
                         >
@@ -103,67 +122,29 @@ export default function Navigation() {
                 </nav>
             </header>
 
-            {/* Floating Capsule Navigation - Appears on scroll */}
-            <div
-                className={cn(
-                    'fixed top-6 left-1/2 -translate-x-1/2 z-50 transition-all duration-500',
-                    isScrolled
-                        ? 'opacity-100 translate-y-0'
-                        : 'opacity-0 -translate-y-4 pointer-events-none'
-                )}
-            >
-                <nav className="floating-nav flex items-center gap-2">
-                    {/* Logo */}
-                    <Link href="/" className="flex items-center gap-2 mr-4">
-                        <div className="w-9 h-9 bg-neutral-900 rounded-lg flex items-center justify-center">
-                            <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none">
-                                <rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" transform="rotate(45 12 12)" />
-                            </svg>
-                        </div>
-                    </Link>
-
-                    {/* Nav Links */}
-                    <div className="hidden md:flex items-center gap-1">
-                        {navLinks.map((link) => (
-                            <Link
-                                key={link.label}
-                                href={link.href}
-                                className="px-4 py-2 text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 rounded-full transition-all font-medium text-sm"
-                            >
-                                {link.label}
-                            </Link>
-                        ))}
-                    </div>
-
-                    {/* CTA Button */}
-                    <Link href="/contact" className="ml-2">
-                        <Button variant="dark" size="sm">
-                            Request a Demo
-                        </Button>
-                    </Link>
-                </nav>
-            </div>
-
             {/* Mobile Menu */}
             {isMobileMenuOpen && (
                 <div className="fixed inset-0 z-40 lg:hidden">
                     <div className="absolute inset-0 bg-black/20 backdrop-blur-sm" onClick={() => setIsMobileMenuOpen(false)} />
-                    <div className="absolute top-20 left-4 right-4 bg-white rounded-3xl shadow-2xl p-6">
-                        <div className="flex flex-col gap-2">
+                    <div className="absolute top-16 left-4 right-4 bg-white dark:bg-neutral-900 rounded-2xl shadow-2xl p-4 max-h-[80vh] overflow-y-auto">
+                        <div className="flex flex-col gap-1">
                             {navLinks.map((link) => (
                                 <Link
                                     key={link.label}
                                     href={link.href}
-                                    className="text-neutral-700 hover:text-neutral-900 hover:bg-neutral-100 font-medium py-3 px-4 rounded-xl transition-all"
+                                    className="text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-50 dark:hover:bg-neutral-800 font-medium py-3 px-4 rounded-lg transition-all"
                                     onClick={() => setIsMobileMenuOpen(false)}
                                 >
                                     {link.label}
                                 </Link>
                             ))}
-                            <div className="pt-4 mt-2 border-t border-neutral-100">
-                                <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)}>
-                                    <Button variant="dark" fullWidth>
-                                        Request a Demo
+                            <div className="pt-3 mt-2 border-t border-neutral-100 dark:border-neutral-800 space-y-2">
+                                <Link href="/login" className="block text-center py-3 px-4 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-800 rounded-lg" onClick={() => setIsMobileMenuOpen(false)}>
+                                    Register
+                                </Link>
+                                <Link href="/register" className="block" onClick={() => setIsMobileMenuOpen(false)}>
+                                    <Button variant="primary" size="sm" className="w-full">
+                                        Get Started
                                     </Button>
                                 </Link>
                             </div>
